@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You, Always 🤍</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1f1f1f 0%, #090909 100%);
+      color: #f5f5f5;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 18px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .glow {
+      position: fixed;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(255, 215, 100, 0.08) 0%, transparent 70%);
+      top: -60px;
+      right: -60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 430px;
+      width: 100%;
+      background: rgba(20, 20, 20, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 26px;
+      padding: 32px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #d4d4d4;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+    }
+
+    .icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+      animation: float 3.5s ease-in-out infinite;
+    }
+
+    @keyframes  float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(3deg); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .subtitle {
+      font-size: 13.5px;
+      color: #a8a8a8;
+      line-height: 1.6;
+      margin-bottom: 26px;
+      font-weight: 300;
+    }
+
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: #888;
+      text-align: left;
+      margin-bottom: 10px;
+      padding-left: 4px;
+    }
+  .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      background: rgba(255, 255, 255, 0.04);
+      color: #f0f0f0;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 14px;
+      font-weight: 400;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.25s ease;
+    }
+
+    .btn:hover, .btn.active {
+      background: #ffffff;
+      color: #0d0d0d;
+      border-color: #ffffff;
+      transform: translateY(-1px);
+      font-weight: 600;
+    }
+
+    .btn span.arrow {
+      font-size: 16px;
+      opacity: 0.6;
+    }
+
+    .message-box {
+      margin-top: 18px;
+      padding: 20px 18px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      min-height: 100px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .message-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #9e9e9e;
+      margin-bottom: 8px;
+    }
+      .message-text {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #efefef;
+      font-weight: 300;
+    }
+
+    .treats-section {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .treats-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .treats-sub {
+      font-size: 12.5px;
+      color: #999999;
+      margin-bottom: 16px;
+      font-weight: 300;
+    }
+
+    .treats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .treat-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 16px 10px;
+      color: #f5f5f5;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .treat-card .emoji {
+      font-size: 26px;
+    }
+
+    .treat-card .name {
+      font-size: 13.5px;
+      font-weight: 400;
+    }
+
+    .treat-card:hover {
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .treat-card.selected {
+      background: #ffffff;
+      color: #0d0d0d;
+      border-color: #ffffff;
+      transform: scale(1.03);
+      box-shadow: 0 8px 20px rgba(255, 255, 255, 0.15);
+    }
+
+    .treat-card.selected .name {
+      font-weight: 600;
+    }
+
+    .claim-box {
+      margin-top: 16px;
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .treat-note {
+      font-size: 13px;
+      color: #d4d4d4;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .wa-btn {
+      display: block;
+      width: 100%;
+      background: #ffffff;
+      color: #090909;
+      text-decoration: none;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      transition: all 0.2s ease;
+    }
+    .wa-btn:hover {
+      background: #e2e2e2;
+      transform: scale(0.99);
+    }
+
+    .footer {
+      margin-top: 26px;
+      font-size: 11.5px;
+      color: #666666;
+      letter-spacing: 0.4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="glow"></div>
+
+  <div class="container">
+    <div class="badge">A Little Safe Space</div>
+    <div class="icon">🌻</div>
+    <h1>Hey, Breathe In...</h1>
+    <p class="subtitle">
+      Nuvvu low ga unnappudu, idhi oka chinna reminder.<br />
+      Nuvvu eppudu okkadanive kaadu.
+    </p>
+
+    <div class="section-label">Open When You...</div>
+    <div class="cards">
+      <button class="btn" onclick="showMessage(this, 'tired')">
+        <span>Feel tired & drained</span> <span class="arrow">→</span>
+      </button>
+      <button class="btn" onclick="showMessage(this, 'overthinking')">
+        <span>Can't stop overthinking</span> <span class="arrow">→</span>
+      </button>
+      <button class="btn" onclick="showMessage(this, 'miss')">
+        <span>Miss me a little extra</span> <span class="arrow">→</span>
+      </button>
+      <button class="btn" onclick="showMessage(this, 'smile')">
+        <span>Need a tiny smile</span> <span class="arrow">→</span>
+      </button>
+    </div>
+
+    <div class="message-box" id="messageBox">
+      <div class="message-title" id="msgTitle">A Note For You</div>
+      <div class="message-text" id="msgText">
+        Painunna button lo edaina okati tap cheyi... 🤍
+      </div>
+    </div>
+
+    <div class="treats-section">
+      <div class="treats-heading">Pick One Comfort Treat 🎟️</div>
+      <div class="treats-sub">Edhi kavalo select cheyi—order direct ga naa daggara locked!</div>
+
+      <div class="treats-grid">
+        <button class="treat-card" onclick="pickTreat(this, 'Ice Cream')">
+          <span class="emoji">🍨</span>
+          <span class="name">Ice Cream</span>
+        </button>
+        <button class="treat-card" onclick="pickTreat(this, 'Chocolate')">
+          <span class="emoji">🍫</span>
+          <span class="name">Chocolate</span>
+        </button>
+        <button class="treat-card" onclick="pickTreat(this, 'Green Lays')">
+          <span class="emoji">🟢</span>
+          <span class="name">Green Lays</span>
+        </button>
+        <button class="treat-card" onclick="pickTreat(this, 'Milkshake')">
+          <span class="emoji">🥤</span>
+          <span class="name">Milkshake</span>
+        </button>
+      </div>
+
+      <div class="claim-box" id="claimBox">
+        <div class="treat-note" id="treatNote"></div>
+        <a id="waClaimBtn" class="wa-btn" href="#" target="_blank" rel="noopener">
+          Send My Choice on WhatsApp →
+        </a>
+      </div>
+    </div>
+     <div class="footer">
+      Always cheering for you. Always yours. 🤍
+    </div>
+  </div>
+
+  <script>
+    const myPhoneNumber = "919701214777";
+
+    const notes = {
+      tired: {
+        title: "When you feel tired",
+        text: "Ivala chaala chesav. Konchem rest teesuko, deep breath teesuko. Annitiki oka solution untundi, ippudu just calm ga undu. I'm so proud of you. 🤍"
+      },
+      overthinking: {
+        title: "When you overthink",
+        text: "Neeku ippudu heavy ga anipinchina prathi vishayam temporary maatrame. Nee mind lo run avtunna aa thoughts anni natho share chesuko. Nenu vintunnanu. 🖤"
+      },
+      miss: {
+        title: "When you miss me",
+        text: "Distance konchem ekkuva untundi emo, kaani naa thoughts lo nuvve eppudu daggara untav. Okasari call cheyi or voice note pampu—I'm just one tap away. 🌻"
+      },
+      smile: {
+        title: "When you need a smile",
+        text: "Oka chinna secret cheppana? Nuvvu navvinappudu prapancham motham konchem better ga anipistundi. So aa cute smile ni malli bayataki teesuku ra! ✨"
+      }
+    };
+
+    const treatMessages = {
+      'Ice Cream': "Cool mood kosam Ice Cream locked! 🍨 Kindha button nokki naku pampu.",
+      'Chocolate': "Instant stress-buster Chocolate locked! 🍫 Kindha button nokki claim cheyi.",
+      'Green Lays': "Classic crunch Green Lays locked! 🟢 Kindha button nokki cheppu.",
+      'Milkshake': "Chill vibe Milkshake locked! 🥤 Kindha button nokki order confirm cheyi."
+    };
+
+    function showMessage(btn, type) {
+      document.querySelectorAll(".btn").forEach((el) => el.classList.remove("active"));
+      btn.classList.add("active");
+
+      const titleEl = document.getElementById("msgTitle");
+      const textEl = document.getElementById("msgText");
+      const box = document.getElementById("messageBox");
+
+      box.style.opacity = "0";
+      box.style.transform = "translateY(4px)";
+      setTimeout(() => {
+        titleEl.innerText = notes[type].title;
+        textEl.innerText = notes[type].text;
+        box.style.opacity = "1";
+        box.style.transform = "translateY(0)";
+      }, 200);
+    }
+
+    function pickTreat(card, name) {
+      document.querySelectorAll(".treat-card").forEach((el) => el.classList.remove("selected"));
+      card.classList.add("selected");
+
+      document.getElementById("treatNote").innerText = treatMessages[name];
+
+      const message = `Hey! Nenu comfort coupon lo "${name}" select chesanu 🤍`;
+      const waBtn = document.getElementById("waClaimBtn");
+      waBtn.href = `https://wa.me/${myPhoneNumber}?text=${encodeURIComponent(message)}`;
+
+      document.getElementById("claimBox").style.display = "block";
+    }
+  </script>
+</body>
+</html>
